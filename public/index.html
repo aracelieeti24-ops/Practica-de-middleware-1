@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Asistencia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="search-panel">
+            <h1>Control asistencia de usuarios</h1>
+            <div class="input-group">
+                <input type="text" id="userInput" placeholder="Nombre...">
+                <button onclick="obtenerDatos()">Botón de buscar</button>
+            </div>
+        </div>
+
+        <div id="tablaSeccion" class="data-panel" style="display:none">
+            <h2>Asistencia de usuarios</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Retardo (Si/no)</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTabla"></tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

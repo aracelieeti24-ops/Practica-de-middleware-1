@@ -1,0 +1,9 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding-top: 50px; }
+.main-container { background: white; border: 2px solid #333; padding: 30px; display: flex; gap: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+.search-panel { border-right: 1px solid #ddd; padding-right: 30px; }
+.input-group input { padding: 10px; width: 250px; border: 1px solid #ccc; margin-bottom: 10px; display: block; }
+.input-group button { padding: 10px; width: 100%; cursor: pointer; background: #f8f9fa; border: 2px solid #333; font-weight: bold; }
+.input-group button:hover { background: #e2e6ea; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #444; padding: 12px; text-align: left; }
+th { background: #f8f9fa; }
