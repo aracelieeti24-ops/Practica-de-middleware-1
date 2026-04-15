@@ -1,44 +1,33 @@
 async function obtenerDatos() {
     const tabla = document.getElementById('cuerpoTabla');
-    const seccion = document.getElementById('tablaSeccion');
-
+    
     try {
-        // IMPORTANTE: El token 'admin123' debe ser el mismo que en server.js
         const respuesta = await fetch('/api/asistencia', {
             method: 'GET',
-            headers: { 
-                'x-auth-token': 'admin123',
-                'Content-Type': 'application/json'
-            }
+            headers: { 'x-auth-token': 'admin123' } // Tu llave de seguridad
         });
 
-        if (!respuesta.ok) {
-            const errorDato = await respuesta.json();
-            throw new Error(errorDato.error || "Error en el servidor");
-        }
+        if (!respuesta.ok) throw new Error("Error en la seguridad");
 
         const datos = await respuesta.json();
-        
-        // Si no hay datos, avisar
-        if (datos.length === 0) {
-            alert("No se encontraron registros en la base de datos.");
-            return;
-        }
+        tabla.innerHTML = ""; // Limpiar tabla
 
-        tabla.innerHTML = ""; 
         datos.forEach(row => {
+            // Ponemos colores: Verde si está justificado, Rojo si no.
+            const colorJustificado = row.justificado === 'SÍ' ? 'green' : 'red';
+            
             tabla.innerHTML += `
                 <tr>
-                    <td>${row.id}</td>
+                    <td>${row.id_asistencia}</td>
                     <td>${row.nombre}</td>
-                    <td>${row.retardo}</td>
+                    <td>${row.tipo_retardo}</td>
+                    <td style="color: ${colorJustificado}; font-weight: bold;">
+                        ${row.justificado}
+                    </td>
                 </tr>`;
         });
-
-        seccion.style.display = "block";
     } catch (e) {
-        // Esto te dirá exactamente qué está fallando ahora
-        console.error("Error capturado:", e.message);
-        alert("Error: " + e.message);
+        console.error(e);
+        alert("Hubo un error al conectar: " + e.message);
     }
 }
